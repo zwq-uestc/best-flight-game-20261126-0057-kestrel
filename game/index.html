@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Kestrel: Skies of Aurelia — an original bush-pilot flight game over the Aurelia archipelago. Five missions, full flight model, analogue cockpit.">
+<title>Kestrel — Skies of Aurelia</title>
+<link rel="stylesheet" href="./src/ui/styles.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="world" aria-label="Flight view of the Aurelia archipelago"></canvas>
+  <canvas id="hud" aria-hidden="true"></canvas>
+  <div id="ui"></div>
+
+  <div id="boot" class="boot">
+    <div class="boot-mark">
+      <span class="boot-wing"></span>
+      <h1>KESTREL</h1>
+      <p>Skies of Aurelia</p>
+    </div>
+    <div class="boot-bar"><i id="boot-fill"></i></div>
+    <p id="boot-status" class="boot-status" role="status">Charting the archipelago…</p>
+    <p class="boot-tip">Tip: the throttle is your altitude budget. Trade speed for height, never the other way round.</p>
+  </div>
+
+  <p id="live" class="visually-hidden" role="status" aria-live="polite"></p>
+  <noscript><p class="nojs">Kestrel needs JavaScript and a WebGL2 browser to fly.</p></noscript>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
