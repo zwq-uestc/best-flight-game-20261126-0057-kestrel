@@ -65,7 +65,10 @@ export function createScreens(root, handlers = {}) {
   }
 
   function reflectFocus() {
-    const nodes = layer.querySelectorAll('[data-focusable]');
+    // Focus order is the order mount() was given, not DOM order (the briefing's
+    // Back button sits in the sheet head, before Start in the DOM). items may
+    // be an HTMLCollection, so normalise to an array first.
+    const nodes = state.items.length ? [...state.items] : [...layer.querySelectorAll('[data-focusable]')];
     nodes.forEach((node, index) => node.classList.toggle('is-focus', index === state.focus));
   }
 
@@ -74,11 +77,13 @@ export function createScreens(root, handlers = {}) {
       return state.name;
     },
     get focusedAction() {
-      const node = layer.querySelectorAll('[data-focusable]')[state.focus];
+      const nodes = state.items.length ? [...state.items] : [...layer.querySelectorAll('[data-focusable]')];
+      const node = nodes[state.focus];
       return node ? node.dataset.action : null;
     },
     get focusedButton() {
-      return layer.querySelectorAll('[data-focusable]')[state.focus] || null;
+      const nodes = state.items.length ? [...state.items] : [...layer.querySelectorAll('[data-focusable]')];
+      return nodes[state.focus] || null;
     },
     hide() {
       root.classList.remove('visible');

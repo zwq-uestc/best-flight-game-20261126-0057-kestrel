@@ -195,6 +195,13 @@ body {
   transform: none;
 }
 
+/* The layer itself stays click-through; its controls take the clicks. */
+.layer.fade button,
+.layer.fade a,
+.layer.fade [data-action] {
+  pointer-events: auto;
+}
+
 #ui.visible {
   pointer-events: auto;
 }
